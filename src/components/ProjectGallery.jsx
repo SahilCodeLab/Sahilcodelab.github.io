@@ -100,8 +100,8 @@ const coreApps = [
     id: 'nextstop',
     title: "NextStop",
     desc: "In Development — Local transit and commute companion designed for fast offline route lookups and clean stop schedules.",
-    logo: auraNotesLogo,
-    screenshots: [auraNotesLogo],
+    logo: null,
+    screenshots: [],
     tech: ["Flutter", "Offline-First", "In Development"],
     category: "In Development",
     isComingSoon: true
@@ -196,6 +196,7 @@ const ProjectCard = ({ project }) => {
         </div>
 
         {/* Swiper 3D Screenshot Showcase */}
+        {project.screenshots.length > 0 ? (
         <div className="w-full mt-10 md:mt-16 pb-10">
           <Swiper
             effect={'coverflow'}
@@ -230,6 +231,12 @@ const ProjectCard = ({ project }) => {
             ))}
           </Swiper>
         </div>
+        ) : (
+          <div className="mt-10 md:mt-12 rounded-3xl border border-dashed border-primary/30 bg-primary/5 py-12 px-6 text-center">
+            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary">In Development</span>
+            <p className="text-sm text-on-surface/50 mt-2 font-medium">Preview screenshots coming soon.</p>
+          </div>
+        )}
       </div>
     </motion.div>
   );
