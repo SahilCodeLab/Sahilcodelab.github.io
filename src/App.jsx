@@ -370,34 +370,43 @@ function App() {
   );
 }
 
-const SITE_URL = 'https://sahilcodelab.vercel.app';
+const getOriginBase = () => {
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://sahilcodelab.vercel.app';
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+  return `${origin}${base}`;
+};
 
 const ROUTE_SEO = {
   '/': {
-    title: 'Sahil Raza | Hire Android App Developer & UI/UX Designer | SahilCodeLab',
-    description: 'Hire Sahil Raza (SahilCodeLab) — Expert Android App Developer, UI/UX Designer & Web Developer.',
-    canonical: `${SITE_URL}/`,
+    title: 'Sahil Raza — SahilCodeLab | Software Freelancer & App Developer',
+    description: 'Sahil Raza is the founder of SahilCodeLab, a software freelancer based in Barrackpore and Kolkata, West Bengal building React web apps, Flutter mobile apps, offline-first utilities, and POS systems.',
+    crumb: 'Home',
   },
   '/projects': {
-    title: 'Projects — PocketID, Wrapify, MasterDex & Aura Notes | SahilCodeLab',
-    description: 'Explore Android apps, web platforms, and utility projects built by Sahil Raza at SahilCodeLab.',
-    canonical: `${SITE_URL}/projects`,
+    title: 'Projects by SahilCodeLab — VEYRO POS, Aura Notes, Wrapify & NextStop',
+    description: 'Explore software projects by Sahil Raza at SahilCodeLab: VEYRO POS, PocketID, Aura Notes, Wrapify, Master Dex, and NextStop (In Development).',
+    crumb: 'Projects',
   },
   '/about': {
-    title: 'About Sahil Raza — Software Engineer & Founder | SahilCodeLab',
-    description: 'Learn about Sahil Raza, skills, GitHub activity, and technical arsenal behind SahilCodeLab.',
-    canonical: `${SITE_URL}/about`,
+    title: 'About Sahil Raza — Founder of SahilCodeLab | Kolkata, West Bengal',
+    description: 'Learn about Sahil Raza, founder of SahilCodeLab in Barrackpore and Kolkata, West Bengal — focused on offline-first architecture, local storage, and clean UI.',
+    crumb: 'About',
   },
   '/certifications': {
-    title: 'Certifications & Credentials | SahilCodeLab',
-    description: 'Verified certifications in AI, React, TypeScript, SQL, and cloud engineering by Sahil Raza.',
-    canonical: `${SITE_URL}/certifications`,
+    title: 'Certifications & Credentials — Sahil Raza | SahilCodeLab',
+    description: 'Verified certifications in AI, React, TypeScript, SQL, and cloud engineering earned by Sahil Raza.',
+    crumb: 'Certifications',
   },
   '/contact': {
-    title: 'Contact & Hire Sahil Raza | SahilCodeLab',
-    description: 'Get in touch with SahilCodeLab for Android app development, UI/UX design, and web projects.',
-    canonical: `${SITE_URL}/contact`,
+    title: 'Hire Sahil Raza — Freelance Web, App & UI/UX Developer',
+    description: 'Contact Sahil Raza at SahilCodeLab for freelance React web apps, Flutter mobile apps, offline-first utilities, and UI/UX engineering.',
+    crumb: 'Contact',
   },
+};
+
+const setMeta = (selector, attr, value) => {
+  const el = document.querySelector(selector);
+  if (el) el.setAttribute(attr, value);
 };
 
 const ScrollToTop = () => {
@@ -405,11 +414,41 @@ const ScrollToTop = () => {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     const seo = ROUTE_SEO[pathname] || ROUTE_SEO['/'];
+    const canonicalUrl = `${getOriginBase()}${pathname === '/' ? '/' : pathname}`;
+
     document.title = seo.title;
-    const desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute('content', seo.description);
-    const canon = document.querySelector('link[rel="canonical"]');
-    if (canon) canon.setAttribute('href', seo.canonical);
+    setMeta('meta[name="description"]', 'content', seo.description);
+    setMeta('meta[property="og:title"]', 'content', seo.title);
+    setMeta('meta[property="og:description"]', 'content', seo.description);
+    setMeta('meta[property="og:url"]', 'content', canonicalUrl);
+    setMeta('meta[name="twitter:title"]', 'content', seo.title);
+    setMeta('meta[name="twitter:description"]', 'content', seo.description);
+    setMeta('meta[name="twitter:url"]', 'content', canonicalUrl);
+    setMeta('link[rel="canonical"]', 'href', canonicalUrl);
+
+    // Dynamic BreadcrumbList JSON-LD for subpages
+    const crumbId = 'dynamic-breadcrumb-ld';
+    let crumbScript = document.getElementById(crumbId);
+    if (pathname !== '/') {
+      const ld = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'SahilCodeLab', item: `${getOriginBase()}/` },
+          { '@type': 'ListItem', position: 2, name: seo.crumb, item: canonicalUrl },
+        ],
+      };
+      if (!crumbScript) {
+        crumbScript = document.createElement('script');
+        crumbScript.id = crumbId;
+        crumbScript.type = 'application/ld+json';
+        document.head.appendChild(crumbScript);
+      }
+      crumbScript.textContent = JSON.stringify(ld);
+    } else if (crumbScript) {
+      crumbScript.remove();
+    }
+
     const sectionId = pathname === '/' ? null : pathname.slice(1);
     if (sectionId) {
       setTimeout(() => {
