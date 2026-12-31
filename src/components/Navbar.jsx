@@ -1,13 +1,14 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
-const brandLogo = '/sahilcodelab-brand.ico';
+const brandLogo = `${import.meta.env.BASE_URL}sahilcodelab-brand.ico`;
 import resume from '../assets/Resume.pdf';
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const { pathname } = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -60,7 +61,9 @@ const Navbar = () => {
                   <Link
                     key={item.label}
                     to={item.to}
-                    className="relative px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-[0.25em] text-on-surface/40 hover:text-primary transition-all group overflow-hidden"
+                    className={`relative px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-[0.25em] transition-all group overflow-hidden ${
+                      pathname === item.to ? 'text-primary bg-primary/10' : 'text-on-surface/40 hover:text-primary'
+                    }`}
                   >
                     <span className="relative z-10">{item.label}</span>
                     <motion.div className="absolute inset-0 bg-primary/10 scale-0 group-hover:scale-100 transition-transform duration-300 rounded-lg origin-center" />
