@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>SahilCodeLab</title>
+    <script>
+      (function (l) {
+        var base = '/portfolio';
+        var path = l.pathname.startsWith(base) ? l.pathname.slice(base.length) : l.pathname;
+        l.replace(base + '/?p=' + encodeURIComponent(path + l.search) + l.hash);
+      })(window.location);
+    </script>
+  </head>
+  <body></body>
+</html>

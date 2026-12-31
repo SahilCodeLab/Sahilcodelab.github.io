@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sahilcodelab.com/sitemap.xml
+Sitemap: https://sahilcodelab.vercel.app/sitemap.xml

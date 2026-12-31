@@ -46,6 +46,7 @@ const apiMiddlewarePlugin = () => {
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: process.env.GITHUB_ACTIONS ? '/portfolio/' : '/',
   plugins: [react(), apiMiddlewarePlugin()],
   server: {
     host: '0.0.0.0',

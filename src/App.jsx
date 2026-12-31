@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { ArrowUp, Activity, Mail, Globe, Smartphone, Briefcase, Code, ArrowUpRight, AlertCircle } from 'lucide-react';
 import { FaLinkedin, FaGithub, FaInstagram } from 'react-icons/fa';
@@ -310,8 +311,13 @@ function App() {
             <div className="text-center md:text-left">
               <div className="text-[10px] font-black uppercase tracking-[0.4em] text-on-surface/20 mb-6">Quick Links</div>
               <div className="flex flex-col gap-3">
-                {['Projects', 'About', 'Certifications', 'Contact'].map(link => (
-                  <a key={link} href={`#${link.toLowerCase()}`} className="text-sm font-bold text-on-surface/40 hover:text-primary transition-colors">{link}</a>
+                {[
+                  { label: 'Projects', to: '/projects' },
+                  { label: 'About', to: '/about' },
+                  { label: 'Certifications', to: '/certifications' },
+                  { label: 'Contact', to: '/contact' },
+                ].map(link => (
+                  <Link key={link.label} to={link.to} className="text-sm font-bold text-on-surface/40 hover:text-primary transition-colors">{link.label}</Link>
                 ))}
               </div>
             </div>
@@ -364,4 +370,63 @@ function App() {
   );
 }
 
-export default App;
+const SITE_URL = 'https://sahilcodelab.vercel.app';
+
+const ROUTE_SEO = {
+  '/': {
+    title: 'Sahil Raza | Hire Android App Developer & UI/UX Designer | SahilCodeLab',
+    description: 'Hire Sahil Raza (SahilCodeLab) — Expert Android App Developer, UI/UX Designer & Web Developer.',
+    canonical: `${SITE_URL}/`,
+  },
+  '/projects': {
+    title: 'Projects — PocketID, Wrapify, MasterDex & Aura Notes | SahilCodeLab',
+    description: 'Explore Android apps, web platforms, and utility projects built by Sahil Raza at SahilCodeLab.',
+    canonical: `${SITE_URL}/projects`,
+  },
+  '/about': {
+    title: 'About Sahil Raza — Software Engineer & Founder | SahilCodeLab',
+    description: 'Learn about Sahil Raza, skills, GitHub activity, and technical arsenal behind SahilCodeLab.',
+    canonical: `${SITE_URL}/about`,
+  },
+  '/certifications': {
+    title: 'Certifications & Credentials | SahilCodeLab',
+    description: 'Verified certifications in AI, React, TypeScript, SQL, and cloud engineering by Sahil Raza.',
+    canonical: `${SITE_URL}/certifications`,
+  },
+  '/contact': {
+    title: 'Contact & Hire Sahil Raza | SahilCodeLab',
+    description: 'Get in touch with SahilCodeLab for Android app development, UI/UX design, and web projects.',
+    canonical: `${SITE_URL}/contact`,
+  },
+};
+
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const seo = ROUTE_SEO[pathname] || ROUTE_SEO['/'];
+    document.title = seo.title;
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute('content', seo.description);
+    const canon = document.querySelector('link[rel="canonical"]');
+    if (canon) canon.setAttribute('href', seo.canonical);
+    const sectionId = pathname === '/' ? null : pathname.slice(1);
+    if (sectionId) {
+      setTimeout(() => {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+      }, 150);
+    }
+  }, [pathname]);
+  return null;
+};
+
+export default function AppWithRouter() {
+  return (
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <ScrollToTop />
+      <Routes>
+        <Route path="*" element={<App />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
