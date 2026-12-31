@@ -39,6 +39,24 @@ import wrapifyBanner from '../assets/warpify_banner.jpg';
 
 const coreApps = [
   { 
+    id: 'veyro-pos', 
+    title: "VEYRO POS", 
+    desc: "100% offline-first retail billing, barcode scanning, stock control, UPI QR checkout, and thermal receipt printing. Zero monthly fees.", 
+    logo: `${import.meta.env.BASE_URL}veyro-pos/assets/file_00000000234c821197c0163a9c1f639c.png`,
+    screenshots: [
+      `${import.meta.env.BASE_URL}veyro-pos/assets/cover.png`,
+      `${import.meta.env.BASE_URL}veyro-pos/assets/1_20261221_171522_0000.png`,
+      `${import.meta.env.BASE_URL}veyro-pos/assets/2_20261221_171522_0001.png`,
+      `${import.meta.env.BASE_URL}veyro-pos/assets/3_20261221_171522_0002.png`,
+      `${import.meta.env.BASE_URL}veyro-pos/assets/4_20261221_171522_0003.png`,
+      `${import.meta.env.BASE_URL}veyro-pos/assets/5_20261221_171522_0004.png`,
+      `${import.meta.env.BASE_URL}veyro-pos/assets/6_20261221_171522_0005.png`
+    ],
+    tech: ["React", "TypeScript", "Offline POS"],
+    category: "Retail Software",
+    liveLink: `${import.meta.env.BASE_URL}veyro-pos/index.html`
+  },
+  { 
     id: 'pocketid', 
     title: "PocketID", 
     desc: "Military-grade secure vault implementation with biometric authentication and real-time cloud synchronization. Focus on end-to-end encryption.", 
