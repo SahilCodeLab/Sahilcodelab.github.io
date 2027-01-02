@@ -1,89 +1,68 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Smartphone, Palette, Globe, Code, Shield } from 'lucide-react';
+import { Smartphone, Globe, Layout, Layers } from 'lucide-react';
 
 const services = [
   {
-    title: "Premium Android Development",
-    desc: "Custom high-performance Kotlin applications with biometric security and real-time features.",
-    icon: <Smartphone className="w-8 h-8" />,
-    size: "col-span-2 md:col-span-1"
+    icon: Smartphone,
+    title: 'Android & Flutter Apps',
+    desc: 'Offline-first mobile utilities, billing apps, and clean local storage architectures.',
   },
   {
-    title: "UI/UX & Branding",
-    desc: "Crafting visually stunning interfaces and unique brand identities that resonate with users.",
-    icon: <Palette className="w-8 h-8" />,
-    size: "col-span-2 md:col-span-1"
+    icon: Globe,
+    title: 'React Web Applications',
+    desc: 'Fast, responsive SPAs and landing pages built with semantic HTML and SEO.',
   },
   {
-    title: "Full-Stack Web Architectures",
-    desc: "Scalable web platforms built with Next.js, focused on speed and conversion optimization.",
-    icon: <Globe className="w-8 h-8" />,
-    size: "col-span-2 md:col-span-2"
+    icon: Layout,
+    title: 'UI/UX Design Systems',
+    desc: 'Editorial daylight interfaces, component tokens, and mobile-first layouts.',
   },
   {
-    title: "Source Code Lab",
-    desc: "Providing developers with ready-to-use, high-quality source codes for rapid application building.",
-    icon: <Code className="w-8 h-8" />,
-    size: "col-span-2 md:col-span-2"
+    icon: Layers,
+    title: 'Retail POS Software',
+    desc: 'Barcode scanning, stock control, UPI QR checkout, and thermal receipt printing.',
   },
-  {
-    title: "System Security",
-    desc: "Implementing military-grade encryption and security protocols for data-sensitive applications.",
-    icon: <Shield className="w-8 h-8" />,
-    size: "col-span-2 md:col-span-1"
-  }
 ];
 
-const Services = () => {
-  return (
-    <section id="services" className="py-24 bg-surface overflow-hidden text-on-surface">
-      <div className="container-tight px-4 md:px-6">
-        <motion.div 
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8"
+const Services = () => (
+  <section
+    id="services"
+    className="py-14 md:py-20 bg-[var(--bg-canvas)] border-b border-[var(--hairline)]"
+  >
+    <div className="container-tight">
+      <div className="mb-8 text-left">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--ink-tertiary)] mb-2">
+          Capabilities
+        </p>
+        <h2
+          className="text-[var(--ink-primary)] leading-tight"
+          style={{ fontSize: 'var(--text-h2)' }}
         >
-          <div className="max-w-xl">
-            <span className="text-primary font-black tracking-widest text-[10px] uppercase mb-4 block">Our Solutions</span>
-            <h2 className="text-4xl md:text-5xl font-black mb-0 tracking-tighter">
-              Elite Services for <br/> <span className="text-on-surface/20">Modern Businesses</span>
-            </h2>
-          </div>
-          <p className="text-on-surface/40 text-lg max-w-xs font-medium">
-            Tailored development and design services built to scale your vision.
-          </p>
-        </motion.div>
-
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
-          {services.map((service, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.1, duration: 0.6 }}
-              whileHover={{ y: -15, transition: { duration: 0.4 } }}
-              className={`${service.size} p-10 bg-white/[0.02] border border-white/5 rounded-[3rem] hover:bg-white/[0.04] hover:shadow-2xl transition-all group flex flex-col justify-between h-full`}
-            >
-              <motion.div 
-                whileHover={{ rotate: 360, scale: 1.1 }}
-                transition={{ type: "spring", stiffness: 200 }}
-                className="w-16 h-16 bg-primary/10 text-primary rounded-2xl flex items-center justify-center mb-8 group-hover:bg-primary group-hover:text-surface transition-all"
-              >
-                {React.cloneElement(service.icon, { className: "w-8 h-8" })}
-              </motion.div>
-              <div>
-                <h3 className="text-2xl font-bold mb-4 group-hover:text-primary transition-colors tracking-tight">{service.title}</h3>
-                <p className="text-on-surface/40 leading-relaxed text-sm font-medium">{service.desc}</p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+          Services
+        </h2>
       </div>
-    </section>
-  );
-};
+
+      <div className="divide-y divide-[var(--hairline)] border-t border-b border-[var(--hairline)]">
+        {services.map(({ icon: Icon, title, desc }) => (
+          <div
+            key={title}
+            className="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-6"
+          >
+            <div className="flex items-center gap-3.5">
+              <div className="w-9 h-9 rounded-lg bg-[var(--bg-band)] border border-[var(--hairline)] flex items-center justify-center text-[var(--ink-primary)] shrink-0">
+                <Icon className="w-4 h-4" />
+              </div>
+              <h3 className="text-sm sm:text-base font-semibold text-[var(--ink-primary)]">
+                {title}
+              </h3>
+            </div>
+            <p className="text-xs sm:text-sm text-[var(--ink-secondary)] sm:text-right max-w-md pl-12 sm:pl-0">
+              {desc}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default Services;

@@ -109,15 +109,15 @@ const coreApps = [
 ];
 
 const microProjects = [
-  { title: 'Resume Craft', link: 'https://sahilcodelab.github.io/resume-craft/' },
-  { title: 'Budget Planner', link: 'https://sahilcodelab.github.io/Budget-Planner/' },
-  { title: 'CurrencyX', link: 'https://sahilcodelab.github.io/CurrencyX/' },
-  { title: 'AI Meal Planner', link: 'https://sahilcodelab.github.io/AI-Meal-Planner-/' },
-  { title: 'Mailora', link: 'https://sahilcodelab.github.io/Mailora/' },
-  { title: 'Digital Tool Kit', link: 'https://sahilcodelab.github.io/digital-tool-kit/' },
-  { title: 'CultuChat AI', link: 'https://sahilcodelab.github.io/CultuChat-AI/' },
-  { title: 'RazaWorks', link: 'https://sahilcodelab.github.io/RazaWorks/' },
-  { title: 'Bill Boutique', link: 'https://sahilcodelab.github.io/bill-boutique/' },
+  { title: 'Resume Craft', category: 'Utility', link: 'https://sahilcodelab.github.io/resume-craft/' },
+  { title: 'Budget Planner', category: 'Finance', link: 'https://sahilcodelab.github.io/Budget-Planner/' },
+  { title: 'CurrencyX', category: 'Utility', link: 'https://sahilcodelab.github.io/CurrencyX/' },
+  { title: 'AI Meal Planner', category: 'AI Tool', link: 'https://sahilcodelab.github.io/AI-Meal-Planner-/' },
+  { title: 'Mailora', category: 'Communication', link: 'https://sahilcodelab.github.io/Mailora/' },
+  { title: 'Digital Tool Kit', category: 'Suite', link: 'https://sahilcodelab.github.io/digital-tool-kit/' },
+  { title: 'CultuChat AI', category: 'AI Chat', link: 'https://sahilcodelab.github.io/CultuChat-AI/' },
+  { title: 'RazaWorks', category: 'Portfolio', link: 'https://sahilcodelab.github.io/RazaWorks/' },
+  { title: 'Bill Boutique', category: 'Finance', link: 'https://sahilcodelab.github.io/bill-boutique/' },
 ];
 
 const ProjectGallery = () => {
@@ -136,95 +136,106 @@ const ProjectGallery = () => {
   const nextImg = () => setImgIndex((i) => (i === shots.length - 1 ? 0 : i + 1));
 
   return (
-    <section id="projects" className="py-16 md:py-24 bg-white text-on-surface">
-      <div className="container-tight px-4 md:px-6">
-        {/* Heading */}
-        <div className="mb-8 md:mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-primary block mb-1.5">
-              Selected Work
-            </span>
-            <h2 className="text-3xl md:text-5xl font-black tracking-tight text-on-surface">
-              Projects
-            </h2>
-          </div>
-          <p className="text-xs sm:text-sm text-gray-500 max-w-sm">
-            Pick an app below to preview its screens, stack, and live link.
+    <section
+      id="projects"
+      className="py-16 md:py-24 bg-[var(--bg-canvas)] border-b border-[var(--hairline)]"
+    >
+      <div className="container-tight">
+        {/* Left-Aligned Editorial Header */}
+        <div className="mb-8 max-w-2xl text-left">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--ink-tertiary)] mb-2">
+            Selected Work
+          </p>
+          <h2
+            className="text-[var(--ink-primary)] leading-tight mb-3"
+            style={{ fontSize: 'var(--text-h2)' }}
+          >
+            Projects
+          </h2>
+          <p className="text-[var(--ink-secondary)] text-sm sm:text-base">
+            Select an application below to inspect its screens, stack, and live link.
           </p>
         </div>
 
-        {/* Clean Single-Row Project Selector Tabs */}
-        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-6">
+        {/* Project Selector Tabs (44px min touch target) */}
+        <div
+          role="tablist"
+          aria-label="Project list"
+          className="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-6"
+        >
           {coreApps.map((app, idx) => {
             const active = idx === selectedIndex;
             return (
               <button
                 key={app.id}
+                role="tab"
+                aria-selected={active}
                 onClick={() => handleSelectProject(idx)}
-                className={`relative shrink-0 px-4 py-2.5 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center gap-2 border ${
+                className={`shrink-0 min-h-[44px] px-4 rounded-full text-xs font-medium inline-flex items-center gap-2 border transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#0E1116] text-white border-[#0E1116] shadow-md'
-                    : 'bg-white text-gray-600 border-gray-200 hover:border-gray-400'
+                    ? 'bg-[var(--ink-primary)] text-[var(--bg-surface)] border-[var(--ink-primary)]'
+                    : 'bg-[var(--bg-surface)] text-[var(--ink-secondary)] border-[var(--hairline)] hover:border-[var(--hairline-strong)]'
                 }`}
               >
-                <span className={`font-mono text-[10px] ${active ? 'text-white/50' : 'text-gray-400'}`}>
-                  {app.num}
-                </span>
+                <span className="tabular-figures opacity-60">{app.num}</span>
                 <span>{app.title}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Single Spotlight Showcase Card */}
+        {/* Concentric Daylight Spotlight Card (Outer 20px = Inner 12px + 8px padding) */}
         <AnimatePresence mode="wait">
-          <motion.div
+          <motion.article
             key={project.id}
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="rounded-3xl bg-[#0E1116] text-white border border-white/10 overflow-hidden shadow-[0_24px_70px_-28px_rgba(15,23,42,0.5)] grid grid-cols-1 lg:grid-cols-12"
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="daylight-surface p-2 grid grid-cols-1 lg:grid-cols-12 gap-2"
           >
-            {/* Left: Details */}
-            <div className="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-between">
+            {/* Left Info Panel */}
+            <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between text-left">
               <div>
                 <div className="flex items-center justify-between gap-3 mb-6">
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2.5">
                     {project.logo && (
                       <img
                         src={project.logo}
                         alt={`${project.title} icon`}
-                        className="w-10 h-10 rounded-xl bg-white p-1.5 object-contain shrink-0"
+                        className="w-8 h-8 rounded-lg object-contain border border-[var(--hairline)] bg-white p-1 shrink-0"
                       />
                     )}
-                    <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/50">
+                    <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--ink-tertiary)]">
                       {project.category}
                     </span>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] font-semibold text-white/80">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--bg-band)] text-[10px] font-medium text-[var(--ink-secondary)]">
                     <span
                       className={`w-1.5 h-1.5 rounded-full ${
-                        project.isComingSoon ? 'bg-amber-400' : 'bg-emerald-400'
+                        project.isComingSoon ? 'bg-[var(--ink-tertiary)]' : 'bg-[var(--accent)]'
                       }`}
                     />
                     {project.status}
                   </span>
                 </div>
 
-                <h3 className="text-3xl sm:text-4xl font-black tracking-tight text-white mb-4">
+                <h3
+                  className="font-semibold tracking-tight text-[var(--ink-primary)] mb-3"
+                  style={{ fontSize: 'var(--text-h3)' }}
+                >
                   {project.title}
                 </h3>
 
-                <p className="text-sm sm:text-base text-white/65 leading-relaxed mb-7">
+                <p className="text-sm text-[var(--ink-secondary)] leading-relaxed mb-6">
                   {project.desc}
                 </p>
 
-                <div className="flex flex-wrap gap-2 mb-8">
+                <div className="flex flex-wrap gap-1.5 mb-8">
                   {project.tech.map((t) => (
                     <span
                       key={t}
-                      className="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-white/75"
+                      className="px-2.5 py-1 rounded-md bg-[var(--bg-band)] text-[var(--ink-secondary)] text-[11px] font-medium"
                     >
                       {t}
                     </span>
@@ -232,25 +243,24 @@ const ProjectGallery = () => {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-5 border-t border-white/10">
+              <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[var(--hairline)]">
                 {project.liveLink ? (
                   <a
                     href={project.liveLink}
                     target={project.liveLink.startsWith('http') ? '_blank' : undefined}
                     rel={project.liveLink.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#0E1116] text-xs font-bold hover:bg-gray-200 transition-colors"
+                    className="editorial-btn-primary !text-xs !px-5"
                   >
-                    {project.cta}
+                    <span>{project.cta}</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
                 ) : project.isComingSoon ? (
-                  <span className="text-xs font-semibold text-white/40">Coming soon</span>
+                  <span className="text-xs font-medium text-[var(--ink-tertiary)]">
+                    Preview coming soon
+                  </span>
                 ) : (
-                  <a
-                    href="#contact"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#0E1116] text-xs font-bold hover:bg-gray-200 transition-colors"
-                  >
-                    {project.cta}
+                  <a href="#contact" className="editorial-btn-primary !text-xs !px-5">
+                    <span>{project.cta}</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
                 )}
@@ -260,30 +270,30 @@ const ProjectGallery = () => {
                     href={project.policyLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-white/75 hover:text-white transition-colors"
+                    className="editorial-btn-ghost !text-xs !px-4"
                   >
-                    Privacy
+                    <span>Privacy</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 )}
               </div>
             </div>
 
-            {/* Right: Interactive Multi-Screenshot Viewer */}
-            <div className="lg:col-span-7 bg-[#161B22] border-t lg:border-t-0 lg:border-l border-white/10 p-5 sm:p-8 flex flex-col justify-between min-h-[320px] sm:min-h-[380px]">
+            {/* Right Framed Media Viewport */}
+            <div className="lg:col-span-7 rounded-[12px] bg-[var(--bg-band)] border border-[var(--hairline)] p-4 sm:p-6 flex flex-col justify-between min-h-[280px] sm:min-h-[360px]">
               {shots.length > 0 ? (
                 <>
-                  <div className="relative flex-1 flex items-center justify-center rounded-2xl overflow-hidden bg-[#0B0E13] border border-white/5 min-h-[260px] max-h-[340px]">
+                  <div className="relative flex-1 flex items-center justify-center rounded-lg overflow-hidden bg-[var(--bg-surface)] border border-[var(--hairline)] aspect-[16/10] max-h-[320px] w-full mx-auto">
                     <AnimatePresence mode="wait">
                       <motion.img
                         key={shots[imgIndex]}
                         src={shots[imgIndex]}
                         alt={`${project.title} screenshot ${imgIndex + 1}`}
-                        initial={{ opacity: 0, scale: 0.97 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.97 }}
-                        transition={{ duration: 0.22 }}
-                        className="max-h-[320px] w-auto object-contain rounded-lg"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.2 }}
+                        className="w-full h-full object-contain p-2"
                       />
                     </AnimatePresence>
 
@@ -292,14 +302,14 @@ const ProjectGallery = () => {
                         <button
                           onClick={prevImg}
                           aria-label="Previous screenshot"
-                          className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 border border-white/15 flex items-center justify-center text-white hover:bg-black transition-colors cursor-pointer"
+                          className="absolute left-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[var(--bg-surface)]/95 border border-[var(--hairline)] flex items-center justify-center text-[var(--ink-primary)] hover:bg-[var(--bg-band)] transition-colors cursor-pointer"
                         >
                           <ChevronLeft className="w-4 h-4" />
                         </button>
                         <button
                           onClick={nextImg}
                           aria-label="Next screenshot"
-                          className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 border border-white/15 flex items-center justify-center text-white hover:bg-black transition-colors cursor-pointer"
+                          className="absolute right-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[var(--bg-surface)]/95 border border-[var(--hairline)] flex items-center justify-center text-[var(--ink-primary)] hover:bg-[var(--bg-band)] transition-colors cursor-pointer"
                         >
                           <ChevronRight className="w-4 h-4" />
                         </button>
@@ -315,7 +325,9 @@ const ProjectGallery = () => {
                           onClick={() => setImgIndex(i)}
                           aria-label={`View screenshot ${i + 1}`}
                           className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                            i === imgIndex ? 'w-6 bg-white' : 'w-1.5 bg-white/25 hover:bg-white/50'
+                            i === imgIndex
+                              ? 'w-6 bg-[var(--ink-primary)]'
+                              : 'w-1.5 bg-[var(--hairline-strong)] hover:bg-[var(--ink-secondary)]'
                           }`}
                         />
                       ))}
@@ -323,36 +335,49 @@ const ProjectGallery = () => {
                   )}
                 </>
               ) : (
-                <div className="flex-1 flex flex-col items-center justify-center text-center text-white/45 gap-3 py-12">
-                  <div className="w-12 h-12 rounded-2xl border border-dashed border-white/20 bg-white/5 flex items-center justify-center">
+                <div className="flex-1 flex flex-col items-center justify-center text-center gap-2 py-10">
+                  <div className="w-11 h-11 rounded-xl border border-dashed border-[var(--hairline-strong)] bg-[var(--bg-surface)] flex items-center justify-center text-[var(--ink-tertiary)]">
                     <Clock className="w-5 h-5" />
                   </div>
-                  <div>
-                    <div className="text-sm font-bold text-white/80">In Development</div>
-                    <div className="text-xs text-white/40 mt-1">Preview screenshots coming soon</div>
-                  </div>
+                  <p className="text-sm font-medium text-[var(--ink-primary)]">In Development</p>
+                  <p className="text-xs text-[var(--ink-tertiary)]">
+                    Screenshots will be added once the first build is ready.
+                  </p>
                 </div>
               )}
             </div>
-          </motion.div>
+          </motion.article>
         </AnimatePresence>
 
-        {/* Compact Utility Pills */}
-        <div className="mt-10 pt-6 border-t border-gray-100">
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 block mb-3">
-            Utility Tools ({microProjects.length})
-          </span>
-          <div className="flex flex-wrap gap-2">
+        {/* Hairline List Rows for Utility Tools */}
+        <div className="mt-14 pt-8 border-t border-[var(--hairline)]">
+          <div className="flex items-baseline justify-between mb-4">
+            <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
+              Utility Tools
+            </h3>
+            <span className="text-xs text-[var(--ink-tertiary)] tabular-figures">
+              {microProjects.length} tools
+            </span>
+          </div>
+
+          <div className="divide-y divide-[var(--hairline)] border-t border-b border-[var(--hairline)]">
             {microProjects.map((proj) => (
               <a
                 key={proj.title}
                 href={proj.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-gray-200 bg-white text-xs font-semibold text-gray-700 hover:border-[#0E1116] hover:bg-[#0E1116] hover:text-white transition-all"
+                className="group min-h-[48px] py-2.5 flex items-center justify-between gap-4 hover:bg-[var(--bg-band)]/60 px-2 -mx-2 rounded-lg transition-colors"
               >
-                <span>{proj.title}</span>
-                <ArrowUpRight className="w-3 h-3 text-gray-400 group-hover:text-white transition-colors" />
+                <span className="text-sm font-medium text-[var(--ink-primary)]">
+                  {proj.title}
+                </span>
+                <div className="flex items-center gap-3">
+                  <span className="text-xs text-[var(--ink-tertiary)] hidden sm:inline">
+                    {proj.category}
+                  </span>
+                  <ArrowUpRight className="w-4 h-4 text-[var(--ink-tertiary)] group-hover:text-[var(--ink-primary)] transition-colors" />
+                </div>
               </a>
             ))}
           </div>

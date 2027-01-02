@@ -1,118 +1,119 @@
 import { motion } from 'framer-motion';
-import { Sparkles } from 'lucide-react';
+import { ArrowUpRight, Download } from 'lucide-react';
+import { FaGithub, FaLinkedin, FaInstagram } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
+import profilePic from '../assets/profile_pic.jpg';
 import resume from '../assets/Resume.pdf';
 
+const socials = [
+  { icon: FaLinkedin, href: 'https://in.linkedin.com/in/sahil-razaofficial', label: 'LinkedIn' },
+  { icon: FaGithub, href: 'https://github.com/SahilCodeLab', label: 'GitHub' },
+  { icon: FaInstagram, href: 'https://www.instagram.com/SahilCodeLab/', label: 'Instagram' },
+];
+
 const Hero = () => {
-  const container = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.3
-      }
-    }
-  };
-
-  const textReveal = {
-    hidden: { y: "100%" },
-    show: { 
-      y: 0,
-      transition: { 
-        duration: 1.2, 
-        ease: [0.16, 1, 0.3, 1] 
-      } 
-    }
-  };
-
   return (
-    <section className="min-h-screen flex items-center justify-center bg-surface pt-32 pb-12 md:pt-48 md:pb-20 px-4 md:px-6 overflow-hidden relative perspective-1000">
-      {/* High-End Background Effects */}
-      <div className="absolute inset-0 pointer-events-none">
-        <motion.div 
-          animate={{ scale: [1, 1.2, 1], x: [0, 50, 0], y: [0, 30, 0] }}
-          transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-          className="absolute top-1/4 -left-20 w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-primary/10 rounded-full blur-[100px] md:blur-[150px]"
-        />
-      </div>
-
-      <div className="container-tight text-center relative z-10">
-        <motion.div variants={container} initial="hidden" animate="show">
-          
-          <motion.div className="flex justify-center mb-8 md:mb-12">
-            <div className="inline-flex items-center gap-2 md:gap-3 px-6 md:px-8 py-2.5 md:py-3 rounded-full bg-gray-100 text-on-surface font-bold text-[9px] md:text-[10px] uppercase tracking-[0.3em] md:tracking-[0.4em] shadow-sm">
-                <Sparkles className="w-3 h-3 md:w-4 md:h-4 text-primary animate-pulse" />
-                <span>Founder of SahilCodeLab</span>
-            </div>
-          </motion.div>
-          
-          <div className="flex flex-col gap-1 md:gap-2">
-            <div className="overflow-hidden h-[5.5rem] md:h-[13.5rem]">
-                <motion.h1 variants={textReveal} className="text-8xl md:text-[16rem] font-signature text-on-surface leading-none py-4">
-                Sahil
-                </motion.h1>
-            </div>
-            <div className="overflow-hidden h-[5.5rem] md:h-[13.5rem]">
-                <motion.h1 variants={textReveal} className="text-7xl md:text-[14rem] font-sans font-black tracking-tighter text-primary leading-none">
-                Raza.
-                </motion.h1>
-            </div>
-          </div>
-
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
+    <section
+      id="hero"
+      className="pt-28 pb-16 sm:pt-36 sm:pb-24 border-b border-[var(--hairline)] bg-[var(--bg-canvas)]"
+    >
+      <div className="container-tight">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left: Social Column + Intro, Role, Bio & CTA */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1, duration: 1 }}
-            className="mt-8 md:mt-12"
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7 flex flex-col sm:flex-row gap-6 sm:gap-8 items-start text-left"
           >
-            <p className="text-lg md:text-3xl text-gray-400 max-w-4xl mx-auto mb-16 md:mb-20 leading-tight tracking-tight font-medium px-4">
-                The mind behind <span className="text-on-surface font-black">SahilCodeLab</span>. 
-                Engineering premium Android source code and high-performance software architectures.
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-6 md:gap-10 px-4">
-                <button 
-                    onClick={() => document.getElementById('projects').scrollIntoView({ behavior: 'smooth' })}
-                    className="w-full sm:w-auto bg-primary text-surface px-12 md:px-16 py-6 md:py-8 rounded-[1.5rem] md:rounded-[2rem] font-black uppercase tracking-[0.2em] md:tracking-[0.3em] text-xs md:text-sm hover:bg-on-surface transition-all shadow-xl active:scale-95"
+            {/* Vertical Social Rail on Tablet/Desktop, Horizontal on Mobile */}
+            <div className="flex sm:flex-col items-center gap-3 pt-1">
+              {socials.map(({ icon: Icon, href, label }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="w-10 h-10 rounded-full border border-[var(--hairline)] bg-[var(--bg-surface)] flex items-center justify-center text-[var(--ink-secondary)] hover:text-[var(--accent)] hover:border-[var(--hairline-strong)] transition-colors"
                 >
-                    Explore Projects
-                </button>
-                <a 
-                    href={resume}
-                    download="Sahil_Raza_Resume.pdf"
-                    className="w-full sm:w-auto border-4 border-white/10 text-on-surface px-12 md:px-16 py-6 md:py-8 rounded-[1.5rem] md:rounded-[2rem] font-black uppercase tracking-[0.2em] md:tracking-[0.3em] text-xs md:text-sm hover:bg-primary hover:border-primary hover:text-surface transition-all shadow-xl active:scale-95 flex items-center justify-center"
-                >
-                    Download CV
+                  <Icon className="w-4 h-4" />
                 </a>
+              ))}
             </div>
 
-            {/* Adobix-Inspired Stats Counter */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 mt-24 md:mt-32 pt-12 border-t border-gray-100">
-                {[
-                    { label: "Apps Published", value: "12+" },
-                    { label: "Digital Products", value: "05+" },
-                    { label: "Response Time", value: "24h" },
-                    { label: "Custom Approach", value: "100%" }
-                ].map((stat, i) => (
-                    <motion.div 
-                        key={i}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 1.2 + (i * 0.1) }}
-                        className="text-center"
-                    >
-                        <h4 className="text-3xl md:text-5xl font-black text-on-surface mb-2">{stat.value}</h4>
-                        <p className="text-[10px] md:text-xs uppercase tracking-[0.2em] text-on-surface/30 font-bold">{stat.label}</p>
-                    </motion.div>
-                ))}
+            <div className="max-w-xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--ink-tertiary)] mb-3">
+                Software Freelancer · SahilCodeLab
+              </p>
+
+              <h1
+                className="text-[var(--ink-primary)] leading-[1.04] mb-3"
+                style={{ fontSize: 'var(--text-display)' }}
+              >
+                Hi, I&apos;m Sahil Raza
+              </h1>
+
+              <p className="text-base sm:text-lg font-medium text-[var(--accent)] mb-4">
+                Full-Stack Web &amp; Mobile App Developer
+              </p>
+
+              <p
+                className="text-[var(--ink-secondary)] leading-relaxed mb-8"
+                style={{ fontSize: 'var(--text-body)' }}
+              >
+                Building offline-first Android utilities, React web applications, and
+                retail POS systems focused on speed, local storage, and clean UI.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <Link to="/contact" className="editorial-btn-primary">
+                  <span>Contact Me</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+                <a
+                  href={resume}
+                  download="Sahil_Raza_Resume.pdf"
+                  className="editorial-btn-ghost"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>Download CV</span>
+                </a>
+              </div>
             </div>
           </motion.div>
 
-        </motion.div>
+          {/* Right: Clean Shaped Portrait Frame (No raw blob.svg) */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 flex justify-start lg:justify-end"
+          >
+            <div className="relative w-full max-w-[320px] sm:max-w-[360px] aspect-[4/5]">
+              {/* Soft Accent Backing Shape */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-[var(--accent)]/15 translate-x-3 translate-y-3"
+                style={{ borderRadius: '44% 56% 52% 48% / 42% 38% 62% 58%' }}
+              />
+              {/* Portrait Cutout Shape */}
+              <div
+                className="relative w-full h-full overflow-hidden border border-[var(--hairline-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-daylight-hover)]"
+                style={{ borderRadius: '44% 56% 52% 48% / 42% 38% 62% 58%' }}
+              >
+                <img
+                  src={profilePic}
+                  alt="Sahil Raza — Founder of SahilCodeLab"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );
 };
 
 export default Hero;
- 

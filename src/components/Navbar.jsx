@@ -1,9 +1,17 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
-const brandLogo = `${import.meta.env.BASE_URL}sahilcodelab-brand.ico`;
 import resume from '../assets/Resume.pdf';
+
+const brandLogo = `${import.meta.env.BASE_URL}sahilcodelab-brand.ico`;
+
+const navItems = [
+  { label: 'Home', to: '/' },
+  { label: 'Projects', to: '/projects' },
+  { label: 'About', to: '/about' },
+  { label: 'Certificates', to: '/certifications' },
+  { label: 'Contact', to: '/contact' },
+];
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -11,151 +19,112 @@ const Navbar = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-      if (menuOpen) setMenuOpen(false);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 12);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [menuOpen]);
-
-  // Desktop nav items
-  const desktopNav = [
-    { label: 'Home', to: '/' },
-    { label: 'About', to: '/about' },
-    { label: 'Projects', to: '/projects' },
-    { label: 'Certificates', to: '/certifications' },
-    { label: 'Contact', to: '/contact' },
-    { label: 'Resume', href: resume, download: true },
-  ];
-
-  // Mobile menu items (full labels)
-  const mobileNav = desktopNav;
+  }, []);
 
   return (
-    <>
-      <nav className="fixed top-0 md:top-6 left-0 right-0 z-50 px-2 md:px-6 pointer-events-none transition-all duration-500 w-full">
-        <div className={`w-full max-w-7xl mx-auto flex items-center justify-between p-2 md:p-0 ${scrolled ? 'md:scale-[0.97]' : 'md:scale-100'} transition-transform duration-500`}>
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 border-b ${
+        scrolled
+          ? 'bg-[var(--bg-canvas)]/95 border-[var(--hairline)]'
+          : 'bg-[var(--bg-canvas)] border-transparent'
+      }`}
+    >
+      <div className="container-tight h-16 flex items-center justify-between gap-4">
+        {/* Brand */}
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2.5 min-h-[44px] shrink-0"
+        >
+          <img
+            src={brandLogo}
+            alt="SahilCodeLab Logo"
+            className="w-7 h-7 object-contain rounded-md border border-[var(--hairline)] bg-white p-0.5"
+          />
+          <span className="text-sm font-semibold tracking-tight text-[var(--ink-primary)] whitespace-nowrap">
+            SahilCodeLab
+          </span>
+        </Link>
 
-          {/* Logo */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="bg-surface/90 backdrop-blur-3xl border border-black/5 rounded-2xl md:rounded-[2rem] px-4 py-2.5 md:px-6 md:py-4 shadow-2xl pointer-events-auto flex items-center gap-2 md:gap-3"
+        {/* Desktop Nav */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center gap-1"
+        >
+          {navItems.map((item) => {
+            const active = pathname === item.to;
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={`px-3.5 py-2 rounded-full text-xs font-medium min-h-[36px] inline-flex items-center transition-colors ${
+                  active
+                    ? 'bg-[var(--bg-band)] text-[var(--ink-primary)]'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-band)]/60'
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+          <a
+            href={resume}
+            download="Sahil_Raza_Resume.pdf"
+            className="ml-2 px-4 py-2 rounded-full border border-[var(--hairline-strong)] bg-[var(--bg-surface)] text-xs font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-band)] transition-colors"
           >
-            <img src={brandLogo} alt="SahilCodeLab Logo" className="w-7 h-7 md:w-10 md:h-10 object-contain rounded-lg shadow-inner" />
-            <div className="text-sm md:text-xl font-black tracking-tighter uppercase whitespace-nowrap text-on-surface">
-              Sahil<span className="text-primary">CodeLab</span>
-            </div>
-          </motion.div>
+            Resume
+          </a>
+        </nav>
 
-          {/* Desktop Nav */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="hidden md:flex items-center gap-4 pointer-events-auto"
-          >
-            <div className="bg-surface/90 backdrop-blur-3xl border border-black/5 rounded-[2rem] p-2 flex gap-1 shadow-2xl">
-              {desktopNav.map((item) =>
-                item.to ? (
-                  <Link
-                    key={item.label}
-                    to={item.to}
-                    className={`relative px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-[0.25em] transition-all group overflow-hidden ${
-                      pathname === item.to ? 'text-primary bg-primary/10' : 'text-on-surface/40 hover:text-primary'
-                    }`}
-                  >
-                    <span className="relative z-10">{item.label}</span>
-                    <motion.div className="absolute inset-0 bg-primary/10 scale-0 group-hover:scale-100 transition-transform duration-300 rounded-lg origin-center" />
-                    <motion.div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-primary group-hover:w-1/2 transition-all duration-300" />
-                  </Link>
-                ) : (
-                  <motion.a
-                    key={item.label}
-                    href={item.href}
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="relative px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-[0.25em] text-on-surface/40 hover:text-primary transition-all group overflow-hidden"
-                    download={item.download ? "Sahil_Raza_Resume.pdf" : undefined}
-                  >
-                    <span className="relative z-10">{item.label}</span>
-                    <motion.div className="absolute inset-0 bg-primary/10 scale-0 group-hover:scale-100 transition-transform duration-300 rounded-lg origin-center" />
-                    <motion.div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-primary group-hover:w-1/2 transition-all duration-300" />
-                  </motion.a>
-                )
-              )}
-            </div>
-            <Link to="/contact" className="bg-primary text-surface px-8 py-4 rounded-[2rem] text-[10px] font-black uppercase tracking-[0.3em] shadow-xl shadow-primary/20 hover:bg-on-surface hover:text-surface transition-all active:scale-95">
-              Hire Me
-            </Link>
-          </motion.div>
+        {/* Mobile Toggle (44x44px touch target) */}
+        <button
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={menuOpen}
+          className="md:hidden w-11 h-11 rounded-full border border-[var(--hairline)] bg-[var(--bg-surface)] flex items-center justify-center text-[var(--ink-primary)] cursor-pointer"
+        >
+          {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
+      </div>
 
-          {/* Mobile Right: Hire Me + Hamburger */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="flex md:hidden items-center gap-2 pointer-events-auto"
-          >
-            <Link to="/contact" className="bg-primary text-surface px-4 py-2.5 rounded-2xl text-[7px] font-black uppercase tracking-[0.2em] shadow-lg shadow-primary/20 hover:bg-on-surface transition-all">
-              Hire Me
-            </Link>
-            <button
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="bg-surface/95 backdrop-blur-sm border border-white/10 rounded-2xl w-10 h-10 flex items-center justify-center shadow-2xl text-on-surface/70 hover:text-primary transition-colors"
+      {/* Mobile Drawer */}
+      {menuOpen && (
+        <nav
+          aria-label="Mobile navigation"
+          className="md:hidden border-t border-[var(--hairline)] bg-[var(--bg-canvas)] px-4 py-3"
+        >
+          <div className="flex flex-col gap-1">
+            {navItems.map((item) => {
+              const active = pathname === item.to;
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setMenuOpen(false)}
+                  className={`min-h-[44px] px-4 rounded-xl flex items-center text-sm font-medium transition-colors ${
+                    active
+                      ? 'bg-[var(--bg-band)] text-[var(--ink-primary)]'
+                      : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-band)]/60'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+            <a
+              href={resume}
+              download="Sahil_Raza_Resume.pdf"
+              onClick={() => setMenuOpen(false)}
+              className="min-h-[44px] px-4 rounded-xl flex items-center text-sm font-medium text-[var(--accent)]"
             >
-              {menuOpen ? <X size={18} /> : <Menu size={18} />}
-            </button>
-          </motion.div>
-        </div>
-      </nav>
-
-      {/* Mobile Dropdown Menu */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            key="mobile-menu"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-            className="fixed top-20 left-2 right-2 z-40 bg-surface/98 border border-white/10 rounded-[2rem] shadow-2xl p-4 pointer-events-auto"
-          >
-            <div className="flex flex-col gap-1">
-              {mobileNav.map((item, idx) =>
-                item.to ? (
-                  <Link
-                    key={idx}
-                    to={item.to}
-                    onClick={() => setMenuOpen(false)}
-                    className="flex items-center gap-3 px-5 py-4 rounded-2xl text-on-surface/70 font-black text-xs uppercase tracking-[0.2em] hover:bg-primary/10 hover:text-primary transition-all group"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary/30 group-hover:bg-primary transition-colors flex-shrink-0"></span>
-                    {item.label}
-                  </Link>
-                ) : (
-                  <motion.a
-                    key={idx}
-                    href={item.href}
-                    onClick={() => setMenuOpen(false)}
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: idx * 0.05 }}
-                    className="flex items-center gap-3 px-5 py-4 rounded-2xl text-on-surface/70 font-black text-xs uppercase tracking-[0.2em] hover:bg-primary/10 hover:text-primary transition-all group"
-                    download={item.download ? "Sahil_Raza_Resume.pdf" : undefined}
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary/30 group-hover:bg-primary transition-colors flex-shrink-0"></span>
-                    {item.label}
-                  </motion.a>
-                )
-              )}
-            </div>
-            <div className="mt-4 pt-4 border-t border-white/10 text-center">
-              <div className="text-[8px] font-black uppercase tracking-widest text-on-surface/20">SahilCodeLab © 2026</div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+              Download Resume
+            </a>
+          </div>
+        </nav>
+      )}
+    </header>
   );
 };
 

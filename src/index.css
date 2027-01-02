@@ -1,51 +1,144 @@
 @import "tailwindcss";
 
-@import url('https://fonts.googleapis.com/css2?family=Cookie&family=Epilogue:wght@300;400;600;900&family=Inter:wght@300;400;600;700;900&family=Sacramento&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  /* SahilCodeLab Logo Theme */
+  --bg-canvas: #F6F8F2;
+  --bg-surface: #FFFFFF;
+  --bg-band: #E8F0DC;
+
+  --ink-primary: #141A0F;
+  --ink-secondary: #3E4735;
+  --ink-tertiary: #66705A;
+
+  --accent: #A8D672;
+  --accent-alt: #8FC056;
+  --accent-ink: #141A0F;
+
+  --hairline: rgba(20, 26, 15, 0.11);
+  --hairline-strong: rgba(20, 26, 15, 0.22);
+
+  /* Typography Variables */
+  --font-display: "Poppins", system-ui, sans-serif;
+  --font-sans: "Poppins", system-ui, sans-serif;
+
+  /* Top-Down Daylight Physics */
+  --shadow-daylight:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 1px 2px rgba(20, 20, 19, 0.04),
+    0 10px 28px -12px rgba(20, 20, 19, 0.08);
+  --shadow-daylight-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 4px rgba(20, 20, 19, 0.05),
+    0 18px 40px -16px rgba(20, 20, 19, 0.12);
+
+  /* Concentric Radii (Outer = Inner + Padding) */
+  --radius-outer: 20px;
+  --radius-inner: 12px;
+  --radius-pill: 9999px;
+
+  /* Fluid Type Scale */
+  --text-display: clamp(2.5rem, 6vw, 4.75rem);
+  --text-h2: clamp(1.875rem, 3.6vw, 3rem);
+  --text-h3: clamp(1.25rem, 2vw, 1.625rem);
+  --text-body: clamp(0.9375rem, 1.1vw, 1.0625rem);
+}
 
 @theme {
-  --color-primary: #4f46e5;
-  --color-surface: #ffffff;
-  --color-on-surface: #0f172a;
-  --color-outline: rgba(0, 0, 0, 0.08);
-  --color-on-surface-variant: #64748b;
-  --color-secondary: #c0c2b8;
-  
-  --font-sans: "Inter", "sans-serif";
-  --font-signature: "Sacramento", "cursive";
-  --font-display: "Epilogue", "sans-serif";
+  --color-primary: var(--accent);
+  --color-surface: var(--bg-canvas);
+  --color-on-surface: var(--ink-primary);
+  --color-on-surface-variant: var(--ink-secondary);
+  --color-outline: var(--hairline);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
 }
 
 @layer base {
   html, body {
-    scroll-behavior: auto;
-    background-color: var(--color-surface);
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
     margin: 0;
     padding: 0;
     width: 100%;
     max-width: 100vw;
-    overflow-x: hidden;
-    font-family: var(--font-sans);
-    color: var(--color-on-surface);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1, h2 {
     font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--ink-primary);
     margin: 0;
+  }
+
+  h3, h4, h5, h6 {
+    font-family: var(--font-sans);
+    color: var(--ink-primary);
+    margin: 0;
+  }
+
+  p {
+    max-width: 65ch;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 }
 
 @layer components {
   .container-tight {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
   }
 
-  .btn-primary {
-    @apply inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-bold rounded-md text-surface bg-primary hover:opacity-90 transition-all;
+  .daylight-surface {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-daylight);
+    border-radius: var(--radius-outer);
+    transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
   }
 
-  .outline-text {
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1);
-    color: transparent;
+  .daylight-surface:hover {
+    border-color: var(--hairline-strong);
+    box-shadow: var(--shadow-daylight-hover);
+  }
+
+  .editorial-btn-primary {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+    border: 1px solid transparent;
+    min-height: 44px;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-sm font-medium transition-opacity duration-200 cursor-pointer;
+  }
+
+  .editorial-btn-primary:hover {
+    opacity: 0.9;
+  }
+
+  .editorial-btn-ghost {
+    background-color: var(--bg-surface);
+    color: var(--ink-primary);
+    border: 1px solid var(--hairline-strong);
+    min-height: 44px;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-sm font-medium transition-colors duration-200 cursor-pointer;
+  }
+
+  .editorial-btn-ghost:hover {
+    background-color: var(--bg-band);
+  }
+
+  .tabular-figures {
+    font-variant-numeric: tabular-nums;
   }
 }
 
@@ -54,14 +147,11 @@
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--color-surface);
+  background: var(--bg-canvas);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-primary);
+  background: var(--hairline-strong);
+  border-radius: 999px;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -70,4 +160,12 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
