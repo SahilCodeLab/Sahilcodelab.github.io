@@ -8,7 +8,7 @@ import Hero from './components/Hero';
 import ProjectGallery from './components/ProjectGallery';
 import Certifications from './components/Certifications';
 import Services from './components/Services';
-import SkillsAccordion from './components/SkillsAccordion';
+import Skills from './components/Skills';
 import QualificationTabs from './components/QualificationTabs';
 import Testimonials from './components/Testimonials';
 import VideoBand from './components/VideoBand';
@@ -167,7 +167,7 @@ function App() {
           </div>
         </section>
 
-        <SkillsAccordion />
+        <Skills />
         <QualificationTabs />
         <Services />
         <ProjectGallery />
