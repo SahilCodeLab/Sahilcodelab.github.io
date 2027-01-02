@@ -183,8 +183,8 @@ function App() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
                   <div className="lg:col-span-7 h-[280px] sm:h-[360px] lg:h-[440px] relative border-b lg:border-b-0 lg:border-r border-[#A8D672]/20">
                     <iframe
-                      title="SahilCodeLab — Barrackpore & Kolkata, West Bengal"
-                      src="https://maps.google.com/maps?q=Barrackpore,+Kolkata,+West+Bengal&t=&z=12&ie=UTF8&iwloc=B&output=embed"
+                      title="SahilCodeLab — Kolkata, West Bengal"
+                      src="https://maps.google.com/maps?q=Kolkata,+West+Bengal&t=&z=12&ie=UTF8&iwloc=B&output=embed"
                       className="absolute inset-0 w-full h-full border-0"
                       allowFullScreen
                       loading="lazy"
@@ -202,8 +202,8 @@ function App() {
                     </h3>
 
                     <p className="text-[#F6F8F2]/75 text-sm sm:text-base font-medium leading-relaxed mb-7">
-                      Based in Barrackpore and Kolkata, West Bengal—building React web apps, Flutter mobile apps, and
-                      offline-first software for clients worldwide.
+                      Based in Kolkata, West Bengal—building React web apps, Flutter mobile apps, and offline-first
+                      software for clients worldwide.
                     </p>
 
                     <a
@@ -402,7 +402,7 @@ const ROUTE_SEO = {
   '/': {
     title: 'Sahil Raza — SahilCodeLab | Software Freelancer & App Developer',
     description:
-      'Sahil Raza is the founder of SahilCodeLab, a software freelancer based in Barrackpore and Kolkata, West Bengal building React web apps, Flutter mobile apps, offline-first utilities, and POS systems.',
+      'Sahil Raza is the founder of SahilCodeLab, a software freelancer based in Kolkata, West Bengal building React web apps, Flutter mobile apps, offline-first utilities, and POS systems.',
     crumb: 'Home',
   },
   '/projects': {
@@ -414,7 +414,7 @@ const ROUTE_SEO = {
   '/about': {
     title: 'About Sahil Raza — Founder of SahilCodeLab | Kolkata, West Bengal',
     description:
-      'Learn about Sahil Raza, founder of SahilCodeLab in Barrackpore and Kolkata, West Bengal — MSME (Udyam) registered and D-U-N-S verified, focused on offline-first architecture and clean UI.',
+      'Learn about Sahil Raza, founder of SahilCodeLab in Kolkata, West Bengal — MSME (Udyam) registered and D-U-N-S verified, focused on offline-first architecture and clean UI.',
     crumb: 'About',
   },
   '/certifications': {
